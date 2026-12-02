@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — RE:VIVE</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .panel-title {
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 30px;
+      color: var(--bright-blue);
+      margin-bottom: 20px;
+    }
+    .summary-item {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--silver);
+    }
+    .summary-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--vibrant-red);
+      margin-bottom: 6px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--bright-blue);
+      padding-top: 12px;
+      margin-top: 4px;
+      border-top: 2px solid var(--bright-blue);
+    }
+    .payment-note {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--silver);
+      font-size: 12px;
+      line-height: 18px;
+      color: #333333;
+    }
+    .success-box {
+      display: none;
+      background-color: var(--lime-green);
+      color: var(--black);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-top: 16px;
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 20px;
+    }
+    @media (max-width: 768px) {
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ONE-OF-ONE THRIFT &amp; CUSTOM REMAKE ARCHIVE • FREE LOCAL PICKUP SURAKARTA
+  </div>
+
+  <header>
+    <a href="index.html" class="brand-logo">RE<span>:</span>VIVE</a>
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="index.html#promo">Promo</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="checkout-layout">
+      <!-- Order Summary -->
+      <div class="box-panel">
+        <h1 class="panel-title">Order Summary</h1>
+
+        <div class="summary-item">
+          <span class="summary-tag">1/1 Remake Piece</span>
+          <p id="item-name" class="product-title" style="color: var(--black); margin-bottom: 4px;">REWORK JACKET</p>
+          <p id="item-price-text" class="caption-text" style="color: #555555;">Unit Price: IDR 250.000,00</p>
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal-val">IDR 250.000,00</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping / Pickup</span>
+          <span>FREE (Surakarta)</span>
+        </div>
+        <div class="summary-total">
+          <span>Total Due</span>
+          <span id="total-val">IDR 250.000,00</span>
+        </div>
+
+        <p class="payment-note">
+          Available via QRIS, Bank Transfer (BCA / Mandiri), or E-Wallet (GoPay / OVO / DANA). Payment details will be sent once your order is submitted.
+        </p>
+      </div>
+
+      <!-- Payment Form -->
+      <div class="contact-card">
+        <h2>Payment</h2>
+        <form id="checkout-form" action="#" method="post">
+          <div class="form-group">
+            <label for="buyer-name">Recipient Name</label>
+            <input type="text" id="buyer-name" name="buyer-name" placeholder="Enter recipient full name" required minlength="3">
+          </div>
+
+          <div class="form-group">
+            <label for="buyer-email">Email / WhatsApp</label>
+            <input type="text" id="buyer-email" name="buyer-email" placeholder="name@email.com or 08xxxxxxxxxx" required>
+          </div>
+
+          <div class="form-group">
+            <label for="buyer-address">Shipping Address</label>
+            <textarea id="buyer-address" name="buyer-address" rows="3" placeholder="Full street address, district, city" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="payment-method">Payment Method</label>
+            <select id="payment-method" name="payment-method" required>
+              <option value="">-- Select Payment Method --</option>
+              <option value="QRIS">QRIS (All E-Wallets &amp; Mobile Banking)</option>
+              <option value="Bank Transfer">Bank Transfer (BCA / Mandiri)</option>
+              <option value="E-Wallet">GoPay / OVO / DANA</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-lime btn-full">Pay Now</button>
+
+          <div id="order-success" class="success-box">
+            <i class="bi bi-check-circle-fill"></i> Order recorded. Please complete payment with your chosen method and send proof of payment to RE:VIVE.
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">RE<span>:</span>VIVE</div>
+        <p>Curated thrift pieces, custom-remade into wearable everyday statements.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <a href="index.html">Home</a>
+        <a href="product.html">Product &amp; Size Chart</a>
+        <a href="contact.html">Contact Us / Custom</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>Email: hello@revive-archive.id</p>
+        <p>Instagram: @revive.rework</p>
+        <p>Surakarta, Indonesia</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 RE:VIVE Studio. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get("item") || "REWORK JACKET";
+    const price = Number(params.get("price")) || 250000;
+
+    const formatted = "IDR " + price.toLocaleString("id-ID") + ",00";
+    document.getElementById("item-name").textContent = product;
+    document.getElementById("item-price-text").textContent = "Unit Price: " + formatted;
+    document.getElementById("subtotal-val").textContent = formatted;
+    document.getElementById("total-val").textContent = formatted;
+
+    const form = document.getElementById("checkout-form");
+    const successBox = document.getElementById("order-success");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      successBox.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
